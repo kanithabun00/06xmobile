@@ -1,0 +1,33 @@
+header, main {
+    max-width: 1600px;
+    margin: auto;
+}
+
+header {
+    img {
+        margin-left: 0;
+    }
+    span {
+        margin-left: 0;
+    }
+}
+
+
+/* NAVIGATION STUFF GOES HERE */
+#primaryNav ul, #primaryNav ul.open {
+    li a:hover {
+        text-decoration: underline 2px $primaryColor;
+        text-underline-offset: 6px;
+    }
+}
+
+/* MAIN STUFF GOES HERE */
+//create the For Loop
+@for $i from 1 through 12 {
+    $width: calc($i / 12) * 100%;
+    .large-#{$i} {flex-basis: $width;}
+}
+
+.more-space {
+    padding-left: 3rem;
+}

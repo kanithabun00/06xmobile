@@ -1,0 +1,183 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/*  Apply a natural box layout model to all elements  */
+* {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+} //end all elements
+
+
+/* --------------------------- BODY --------------------------- */
+body {
+    font-family: $defaultFont;
+    font-weight: $lightWeight;
+    min-width: 320px;
+    background-color: #EEF3F7;
+}
+
+
+/* --------------------------- HEADER --------------------------- */
+
+header {
+    display: grid;
+    grid-template-columns: 50px auto 44px;
+    column-gap: $gutter;
+    align-items: center; //vertically
+    padding: 1rem $gutter;
+    img {
+        margin-left: 1rem;
+    }
+    span {
+        margin-left: .8rem;
+        font-size: 1.6rem;
+        font-weight: $normalWeight;
+        color: $secondaryColor;
+    }
+} //end header
+
+
+/* --------------------------- NAVIGATION STUFF GOES HERE --------------------------- */
+#primaryNav button::before {
+    content: "\2630";
+}
+
+#primaryNav button {
+    border: none;
+    background: none;
+    font-size: 2rem;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+}
+
+#primaryNav ul {
+    position: absolute;
+    right: $gutter;
+    width: 200px;
+    background-color: #F7FDFF;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #CCCCCC;
+    border-radius: 5px;
+    box-shadow: 0 0 10px #AAAAAA;
+    text-align: right;
+
+    display: none;
+
+    li a {
+        color: $secondaryColor;
+        display: block;
+        padding: 1rem $gutter;
+        text-decoration: none;
+    }
+
+    li.active a {
+        color: $primaryColor;
+        font-weight: $semiBoldWeight;
+    }
+}
+
+/* open nav */
+#primaryNav button.open::before {
+    content: "\2715";
+}
+
+#primaryNav ul.open {
+    display: block;
+} //end nav
+
+
+/* --------------------------- MAIN --------------------------- */
+main {
+    margin: 0 $gutter;
+    h1 {
+        margin-bottom: -1rem;
+        padding: .5rem $gutter;
+        font-size: 2rem;
+        color: $primaryColor;
+        font-weight: $semiBoldWeight;
+    }
+    h2 {
+        font-size: 1.4rem;
+        font-weight: $semiBoldWeight;
+        color: $secondaryColor;
+    }
+    p {
+        color: #383838;
+        line-height: $leading;
+    }
+    img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+//style the rows
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 1rem 0;
+    padding: 0 8px;
+    //border: 1px solid green;
+}
+
+//style the columns
+.column {
+    padding: 0 8px;
+    margin: 8px 0;
+    //border: 1px dashed violet;
+}
+
+//create the For Loop
+@for $i from 1 through 12 {
+    $width: calc($i / 12) * 100%;
+    .small-#{$i} {flex-basis: $width;}
+}
+
+//extra classes
+.round {
+    border-radius: 20px;
+}
+.fill-white {
+    background-color: #F7FDFF;
+    h2, p {
+        padding: $gutter;
+    }
+} 
+.fill-blue {
+    background-color: $primaryColor;
+    h2, p {
+        color: #F7FDFF;
+    }
+}
+
+.ocular12 {
+    margin: 0 $gutter;
+} 
+.wider p {
+    padding-bottom: 1.4rem;
+} //end main
+
+
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+    background-color: $secondaryColor;
+    margin-top: 6rem;
+} //end footer wrapper
+
+footer {
+    color: #F7FDFF;
+    font-size: .85rem;
+    font-weight: $lightWeight;
+    padding: 1rem $gutter;
+    text-align: center;
+    line-height: $leading;
+} //end footer
